@@ -16,18 +16,13 @@
       --muted: #a4a096;
       --border: rgba(212, 175, 55, 0.22);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      background:
-        radial-gradient(circle at 50% -10%, rgba(212, 175, 55, 0.16), transparent 48%),
-        var(--bg);
+      background: radial-gradient(circle at 50% -10%, rgba(212, 175, 55, 0.16), transparent 48%), var(--bg);
       color: var(--text);
       min-height: 100vh;
     }
-
     header {
       position: sticky;
       top: 0;
@@ -41,7 +36,6 @@
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
-
     .brand {
       display: flex;
       align-items: center;
@@ -49,7 +43,6 @@
       text-decoration: none;
       color: var(--text);
     }
-
     .brand img {
       width: 44px;
       height: 44px;
@@ -58,13 +51,7 @@
       border: 1.5px solid var(--gold);
       box-shadow: 0 0 18px rgba(212, 175, 55, 0.28);
     }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.05;
-    }
-
+    .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
     .brand-name {
       font-size: 1.05rem;
       font-weight: 800;
@@ -73,7 +60,6 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-
     .brand-sub {
       font-size: 0.7rem;
       letter-spacing: 2.2px;
@@ -81,7 +67,6 @@
       text-transform: uppercase;
       margin-top: 3px;
     }
-
     .search input {
       width: 280px;
       max-width: 50vw;
@@ -93,18 +78,11 @@
       outline: none;
       font-size: 0.92rem;
     }
-
     .search input:focus {
       border-color: var(--gold);
       box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14);
     }
-
-    main {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 28px 24px 48px;
-    }
-
+    main { max-width: 1180px; margin: 0 auto; padding: 28px 24px 48px; }
     .hero {
       display: flex;
       align-items: center;
@@ -115,7 +93,6 @@
       border: 1px solid var(--border);
       margin-bottom: 28px;
     }
-
     .hero img {
       width: 76px;
       height: 76px;
@@ -124,18 +101,8 @@
       border: 1.5px solid var(--gold);
       flex-shrink: 0;
     }
-
-    .hero h1 {
-      font-size: 1.45rem;
-      letter-spacing: 0.6px;
-      margin-bottom: 6px;
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
+    .hero h1 { font-size: 1.45rem; letter-spacing: 0.6px; margin-bottom: 6px; }
+    .hero p { color: var(--muted); font-size: 0.94rem; }
     .section-title {
       font-size: 1.1rem;
       text-transform: uppercase;
@@ -143,13 +110,11 @@
       color: var(--gold-light);
       margin-bottom: 16px;
     }
-
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 20px;
     }
-
     .card {
       display: flex;
       flex-direction: column;
@@ -161,45 +126,29 @@
       overflow: hidden;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-
     .card:hover {
       transform: translateY(-5px);
       border-color: var(--gold);
       background: var(--surface-hover);
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 18px rgba(212, 175, 55, 0.16);
     }
-
     .thumb {
       height: 148px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background:
-        linear-gradient(160deg, rgba(212, 175, 55, 0.16), rgba(9, 9, 11, 0.92));
+      background: linear-gradient(160deg, rgba(212, 175, 55, 0.16), rgba(9, 9, 11, 0.92));
       color: var(--gold-light);
       font-weight: 800;
       letter-spacing: 1.8px;
       font-size: 0.95rem;
       border-bottom: 1px solid var(--border);
+      overflow: hidden;
     }
-
-    .info {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .info h2 {
-      font-size: 1.02rem;
-      color: var(--text);
-    }
-
-    .info span {
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .info { padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+    .info h2 { font-size: 1.02rem; color: var(--text); }
+    .info span { font-size: 0.84rem; color: var(--muted); }
     .play-pill {
       margin-top: 6px;
       align-self: flex-start;
@@ -210,7 +159,6 @@
       color: #09090b;
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
     }
-
     footer {
       text-align: center;
       padding: 24px 16px;
@@ -245,33 +193,62 @@
 
     <h2 class="section-title">Featured Games</h2>
     <div class="grid" id="grid">
-     
-     
-
       <a class="card" href="./ridge_breaker_the_last_command.html" data-title="ridge breaker the last command">
         <div class="thumb">TACTICAL ACTION</div>
         <div class="info">
           <h2>Ridge Breaker: The Last Command</h2>
-          <span>Action • Browser</span>
+          <span>Action &bull; Browser</span>
           <div class="play-pill">Play Now</div>
         </div>
       </a>
     </div>
   </main>
 
-  <footer>
-    © 2026 Mubashir Games — GitHub Pages
-  </footer>
+  <footer>&copy; 2026 Mubashir Games &mdash; GitHub Pages</footer>
 
   <script>
+    const grid = document.getElementById('grid');
     const search = document.getElementById('search');
-    const cards = document.querySelectorAll('.card');
-    search.addEventListener('input', () => {
+
+    function applyFilter() {
       const q = search.value.toLowerCase().trim();
-      cards.forEach(c => {
-        c.style.display = c.dataset.title.includes(q) ? 'flex' : 'none';
+      grid.querySelectorAll('.card').forEach((c) => {
+        const title = (c.dataset.title || c.textContent || '').toLowerCase();
+        c.style.display = title.includes(q) ? 'flex' : 'none';
       });
-    });
+    }
+
+    async function loadGamesFromJson() {
+      try {
+        const res = await fetch(`./games.json?v=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const games = await res.json();
+        if (!Array.isArray(games) || games.length === 0) return;
+
+        grid.innerHTML = games.map((g) => {
+          const title = String(g.title || 'Untitled Game');
+          const tag = String(g.tag || 'Browser Game');
+          const href = String(g.href || '#');
+          const thumb = g.thumb
+            ? `<img src="${g.thumb}" alt="${title}" />`
+            : 'PLAY';
+          return `
+            <a class="card" href="${href}" data-title="${title.toLowerCase()}">
+              <div class="thumb">${thumb}</div>
+              <div class="info">
+                <h2>${title}</h2>
+                <span>${tag}</span>
+                <div class="play-pill">Play Now</div>
+              </div>
+            </a>
+          `;
+        }).join('');
+        applyFilter();
+      } catch (_) {}
+    }
+
+    search.addEventListener('input', applyFilter);
+    loadGamesFromJson();
   </script>
 </body>
 </html>
