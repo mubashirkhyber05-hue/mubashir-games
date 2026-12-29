@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mubashir Games — Admin Studio</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #131317;
+      --gold: #d4af37;
+      --gold-light: #f3d27a;
+      --text: #f6f4ee;
+      --muted: #a4a096;
+      --border: rgba(212, 175, 55, 0.28);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 50% -10%, rgba(212, 175, 55, 0.16), transparent 45%), var(--bg);
+      color: var(--text);
+      padding: 28px 16px 60px;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; display: grid; gap: 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    h1 { font-size: 1.35rem; color: var(--gold-light); margin-bottom: 6px; }
+    h2 { font-size: 1.05rem; color: var(--gold-light); margin-bottom: 12px; }
+    p.sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 0.82rem; color: var(--muted); margin: 10px 0 5px; }
+    input, select, button {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #09090b;
+      color: var(--text);
+      font-size: 0.93rem;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--gold); }
+    button {
+      margin-top: 14px;
+      cursor: pointer;
+      font-weight: 700;
+      color: #09090b;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      border: none;
+    }
+    .preview {
+      margin-top: 12px;
+      width: 100%;
+      max-height: 210px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: none;
+    }
+    .status {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid var(--border);
+      color: var(--gold-light);
+      font-size: 0.88rem;
+      word-break: break-word;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Mubashir Games — Admin Studio</h1>
+      <p class="sub">GitHub Fine-Grained Token (Contents: Read &amp; Write) sirf is session ke liye use hota hai — save nahi hota.</p>
+      <label>GitHub Token</label>
+      <input id="token" type="password" placeholder="github_pat_..." autocomplete="off" />
+    </div>
+
+    <div class="card">
+      <h2>1. Logo / Thumbnail Upload</h2>
+      <div class="grid2">
+        <div>
+          <label>Target File</label>
+          <select id="imgPath">
+            <option value="watermarked_img_9440347141395435618.webp">Site Logo (watermarked_img_9440347141395435618.webp)</option>
+            <option value="ridge-breaker-thumb.jpg">Ridge Breaker Thumbnail (ridge-breaker-thumb.jpg)</option>
+            <option value="gta-gilgit-thumb.jpg">GTA Gilgit Thumbnail (gta-gilgit-thumb.jpg)</option>
+          </select>
+        </div>
+        <div>
+          <label>Custom File Name (optional)</label>
+          <input id="customPath" type="text" placeholder="e.g. new-banner.jpg" />
+        </div>
+      </div>
+      <label>Select Image</label>
+      <input id="imgFile" type="file" accept="image/*" />
+      <img id="preview" class="preview" alt="Preview" />
+      <button id="uploadImgBtn" type="button">Upload Image to GitHub</button>
+      <div id="imgStatus" class="status"></div>
+    </div>
+
+    <div class="card">
+      <h2>2. Add Game to <code>games.json</code></h2>
+      <div class="grid2">
+        <div>
+          <label>Game Title</label>
+          <input id="gameTitle" type="text" placeholder="Ridge Breaker: The Last Command" />
+        </div>
+        <div>
+          <label>Genre / Tag</label>
+          <input id="gameTag" type="text" placeholder="Action • Browser" />
+        </div>
+        <div>
+          <label>Game File Link</label>
+          <input id="gameHref" type="text" placeholder="./ridge_breaker_the_last_command.html" />
+        </div>
+        <div>
+          <label>Thumbnail Path</label>
+          <input id="gameThumb" type="text" placeholder="./ridge-breaker-thumb.jpg" />
+        </div>
+      </div>
+      <button id="addGameBtn" type="button">Save Game to games.json</button>
+      <div id="gameStatus" class="status"></div>
+    </div>
+  </div>
+
+  <script>
+    const OWNER = "mubashirkhyber05-hue";
+    const REPO = "mubashir-games";
+    const BRANCH = "main";
+
+    const showStatus = (el, msg) => {
+      el.style.display = "block";
+      el.textContent = msg;
+    };
+
+    const toBase64 = (file) => new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(r.result.split(",")[1]);
+      r.onerror = reject;
+      r.readAsDataURL(file);
+    });
+
+    const utf8ToBase64 = (str) => {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      bytes.forEach((b) => (bin += String.fromCharCode(b)));
+      return btoa(bin);
+    };
+
+    const base64ToUtf8 = (b64) => {
+      const bin = atob(b64.replace(/\n/g, ""));
+      const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
+    };
+
+    async function putFile(path, base64Content, message, token) {
+      const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${path.split("/").map(encodeURIComponent).join("/")}`;
+      const headers = {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json"
+      };
+      let sha;
+      const check = await fetch(`${url}?ref=${BRANCH}`, { headers });
+      if (check.ok) {
+        const existing = await check.json();
+        sha = existing.sha;
+      }
+      const res = await fetch(url, {
+        method: "PUT",
+        headers: { ...headers, "Content-Type": "application/json" },
+        body: JSON.stringify({ message, content: base64Content, branch: BRANCH, ...(sha ? { sha } : {}) })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || "GitHub upload failed");
+      return data;
+    }
+
+    const imgFileInput = document.getElementById("imgFile");
+    const preview = document.getElementById("preview");
+    imgFileInput.addEventListener("change", () => {
+      const file = imgFileInput.files[0];
+      if (!file) return;
+      preview.src = URL.createObjectURL(file);
+      preview.style.display = "block";
+    });
+
+    document.getElementById("uploadImgBtn").addEventListener("click", async () => {
+      const status = document.getElementById("imgStatus");
+      const token = document.getElementById("token").value.trim();
+      const custom = document.getElementById("customPath").value.trim();
+      const target = (custom || document.getElementById("imgPath").value).replace(/^\/+/, "");
+      const file = imgFileInput.files[0];
+
+      if (!token || !file) return showStatus(status, "Token aur image file dono select karein.");
+      showStatus(status, "Uploading image...");
+      try {
+        const b64 = await toBase64(file);
+        const data = await putFile(target, b64, `Upload ${target} via Admin Studio`, token);
+        showStatus(status, `Uploaded ${target} (commit ${data.commit.sha.slice(0, 7)}). 1-2 min mein live hoga.`);
+      } catch (err) {
+        showStatus(status, `Error: ${err.message}`);
+      }
+    });
+
+    document.getElementById("addGameBtn").addEventListener("click", async () => {
+      const status = document.getElementById("gameStatus");
+      const token = document.getElementById("token").value.trim();
+      const title = document.getElementById("gameTitle").value.trim();
+      const tag = document.getElementById("gameTag").value.trim() || "Browser Game";
+      const href = document.getElementById("gameHref").value.trim();
+      const thumb = document.getElementById("gameThumb").value.trim();
+
+      if (!token || !title || !href) return showStatus(status, "Token, Game Title aur Game File Link zaroori hain.");
+      showStatus(status, "Updating games.json...");
+      try {
+        const apiUrl = `https://api.github.com/repos/${OWNER}/${REPO}/contents/games.json`;
+        const headers = { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" };
+        let games = [];
+        const check = await fetch(`${apiUrl}?ref=${BRANCH}`, { headers });
+        if (check.ok) {
+          const existing = await check.json();
+          games = JSON.parse(base64ToUtf8(existing.content));
+        }
+        games.push({ title, tag, href, thumb });
+        const data = await putFile("games.json", utf8ToBase64(JSON.stringify(games, null, 2)), `Add ${title} via Admin Studio`, token);
+        showStatus(status, `Saved "${title}" to games.json (commit ${data.commit.sha.slice(0, 7)}).`);
+      } catch (err) {
+        showStatus(status, `Error: ${err.message}`);
+      }
+    });
+  </script>
+</body>
+</html>
