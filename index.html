@@ -3,31 +3,281 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mubashir Games</title>
+  <title>Mubashir Games — Royal Arcade</title>
   <style>
+    :root {
+      --bg: #09090b;
+      --surface: #131317;
+      --surface-hover: #1b1b21;
+      --gold-light: #f3d27a;
+      --gold: #d4af37;
+      --gold-dark: #8a6817;
+      --text: #f6f4ee;
+      --muted: #a4a096;
+      --border: rgba(212, 175, 55, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: Arial, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      margin: 0;
-      padding: 40px 20px;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(212, 175, 55, 0.16), transparent 48%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 24px;
+      background: rgba(9, 9, 11, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.28);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .brand-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      letter-spacing: 2.2px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .search input {
+      width: 280px;
+      max-width: 50vw;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      font-size: 0.92rem;
+    }
+
+    .search input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14);
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 24px 48px;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 22px 24px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(19, 19, 23, 0.95));
+      border: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .hero img {
+      width: 76px;
+      height: 76px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 1.5px solid var(--gold);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-size: 1.45rem;
+      letter-spacing: 0.6px;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--gold-light);
+      margin-bottom: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+      background: var(--surface-hover);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 18px rgba(212, 175, 55, 0.16);
+    }
+
+    .thumb {
+      height: 148px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        linear-gradient(160deg, rgba(212, 175, 55, 0.16), rgba(9, 9, 11, 0.92));
+      color: var(--gold-light);
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      font-size: 0.95rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .info h2 {
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+
+    .info span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .play-pill {
+      margin-top: 6px;
+      align-self: flex-start;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #09090b;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    }
+
+    footer {
       text-align: center;
+      padding: 24px 16px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      border-top: 1px solid var(--border);
     }
-    .box {
-      max-width: 600px;
-      margin: auto;
-      background: #1e293b;
-      padding: 32px;
-      border-radius: 14px;
-    }
-    h1 { color: #38bdf8; margin-top: 0; }
-    p { color: #cbd5e1; line-height: 1.6; }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h1>Mubashir Games</h1>
-    <p>Welcome to my official GitHub Pages website. New games coming soon!</p>
-  </div>
+  <header>
+    <a class="brand" href="./">
+      <img src="./watermarked_img_9440347141395435618.webp" alt="Mubashir Games Logo" />
+      <div class="brand-text">
+        <span class="brand-name">MUBASHIR GAMES</span>
+        <span class="brand-sub">Arcade Hub</span>
+      </div>
+    </a>
+    <div class="search">
+      <input id="search" type="text" placeholder="Search games..." />
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img src="./watermarked_img_9440347141395435618.webp" alt="Mubashir Games Emblem" />
+      <div>
+        <h1>Mubashir Games</h1>
+        <p>Browser-based games, instant play, no downloads.</p>
+      </div>
+    </section>
+
+    <h2 class="section-title">Featured Games</h2>
+    <div class="grid" id="grid">
+      <a class="card" href="./GTA-GILGIT%20THE%20LOST%20LEGACY.html" data-title="gta gilgit the lost legacy">
+        <div class="thumb">3D OPEN WORLD</div>
+        <div class="info">
+          <h2>GTA GILGIT THE LOST LEGACY</h2>
+          <span>3D Action • Browser</span>
+          <div class="play-pill">Play Now</div>
+        </div>
+      </a>
+
+      <a class="card" href="./ridge_breaker_the_last_command.html" data-title="ridge breaker the last command">
+        <div class="thumb">TACTICAL ACTION</div>
+        <div class="info">
+          <h2>Ridge Breaker: The Last Command</h2>
+          <span>Action • Browser</span>
+          <div class="play-pill">Play Now</div>
+        </div>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    © 2026 Mubashir Games — GitHub Pages
+  </footer>
+
+  <script>
+    const search = document.getElementById('search');
+    const cards = document.querySelectorAll('.card');
+    search.addEventListener('input', () => {
+      const q = search.value.toLowerCase().trim();
+      cards.forEach(c => {
+        c.style.display = c.dataset.title.includes(q) ? 'flex' : 'none';
+      });
+    });
+  </script>
 </body>
 </html>
